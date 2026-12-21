@@ -4,148 +4,147 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>International Safe Wallet</title>
-    <script src="https://tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cloudflare.com">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+        body { background-color: #0f172a; color: #ffffff; padding-bottom: 80px; }
+        header { display: flex; justify-content: space-between; align-items: center; padding: 16px; background-color: #1e293b; border-bottom: 1px solid #334155; position: sticky; top: 0; }
+        .logo-box { display: flex; align-items: center; gap: 10px; }
+        .logo { width: 36px; height: 36px; background: #2563eb; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; }
+        .status { font-size: 11px; color: #4ade80; }
+        .qr-btn { background: #334155; border: none; color: #60a5fa; padding: 8px 12px; border-radius: 8px; font-size: 16px; cursor: pointer; }
+        .container { padding: 16px; }
+        .balance-card { background: linear-gradient(135deg, #2563eb, #4338ca); border-radius: 16px; padding: 20px; box-shadow: 0 10px 15px -3px rgba(0,0,0,0.3); }
+        .balance-row { display: flex; justify-content: space-between; margin-bottom: 16px; }
+        .label { font-size: 12px; color: #bfdbfe; }
+        .amount { font-size: 22px; font-weight: bold; margin-top: 4px; }
+        .id-bar { display: flex; justify-content: space-between; background: rgba(0,0,0,0.25); padding: 8px 12px; border-radius: 8px; font-size: 12px; }
+        .section-title { font-size: 12px; color: #94a3b8; text-transform: uppercase; margin: 20px 0 12px; font-weight: 600; }
+        .actions-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+        .action-btn { background: #1e293b; border: 1px solid #334155; color: white; padding: 12px 6px; border-radius: 12px; text-align: center; cursor: pointer; }
+        .action-btn span { display: block; font-size: 20px; margin-bottom: 6px; }
+        .action-btn p { font-size: 11px; color: #e2e8f0; }
+        .tabs { display: flex; gap: 20px; border-bottom: 1px solid #334155; margin: 20px 0 14px; }
+        .tab { background: none; border: none; color: #94a3b8; padding-bottom: 8px; font-size: 14px; cursor: pointer; }
+        .tab.active { color: #60a5fa; border-bottom: 2px solid #3b82f6; font-weight: bold; }
+        .list-item { display: flex; justify-content: space-between; align-items: center; background: #1e293b; padding: 14px; border-radius: 12px; margin-bottom: 10px; }
+        .coin-info { display: flex; align-items: center; gap: 12px; }
+        .coin-icon { width: 38px; height: 38px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 18px; }
+        .btc { background: rgba(245, 158, 11, 0.2); color: #fbbf24; }
+        .usdt { background: rgba(16, 185, 129, 0.2); color: #34d399; }
+        .sub-text { font-size: 12px; color: #94a3b8; margin-top: 2px; }
+        .hidden { display: none; }
+        nav { position: fixed; bottom: 0; left: 0; right: 0; background: #1e293b; border-top: 1px solid #334155; display: flex; justify-content: space-around; padding: 10px 0; }
+        nav button { background: none; border: none; color: #94a3b8; font-size: 11px; cursor: pointer; }
+        nav button.active { color: #60a5fa; }
+    </style>
 </head>
-<body class="bg-slate-900 text-white font-sans pb-20">
+<body>
 
-    <!-- Header -->
-    <header class="flex justify-between items-center p-4 bg-slate-800 border-b border-slate-700 sticky top-0 z-10">
-        <div class="flex items-center space-x-2">
-            <div class="w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center font-bold">IS</div>
+    <header>
+        <div class="logo-box">
+            <div class="logo">IS</div>
             <div>
-                <h1 class="text-sm font-bold">International Safe Wallet</h1>
-                <span class="text-[10px] text-green-400">● KYC Verified | Web3 Active</span>
+                <h1 style="font-size: 15px;">International Safe Wallet</h1>
+                <div class="status">● KYC Verified | Web3 Active</div>
             </div>
         </div>
-        <button onclick="alert('QR Scanner खुल रहा है...')" class="bg-slate-700 p-2 rounded-lg text-blue-400">
-            <i class="fas fa-qrcode text-lg"></i>
-        </button>
+        <button class="qr-btn" onclick="alert('QR Scanner खुल रहा है...')">📷 QR</button>
     </header>
 
-    <!-- Main Dual Balance Card (INR + Crypto) -->
-    <div class="p-4">
-        <div class="bg-gradient-to-r from-blue-600 to-indigo-700 rounded-2xl p-5 shadow-lg">
-            <div class="flex justify-between items-center mb-4">
+    <div class="container">
+        <div class="balance-card">
+            <div class="balance-row">
                 <div>
-                    <p class="text-xs text-blue-200">Paytm / UPI बैलेंस (INR)</p>
-                    <h2 class="text-2xl font-bold" id="inr-balance">₹ 12,500.00</h2>
+                    <div class="label">Paytm / UPI बैलेंस (INR)</div>
+                    <div class="amount">₹ 12,500.00</div>
                 </div>
-                <div class="text-right">
-                    <p class="text-xs text-blue-200">Crypto पोर्टफोलियो</p>
-                    <h2 class="text-2xl font-bold" id="crypto-balance">$ 450.25</h2>
+                <div style="text-align: right;">
+                    <div class="label">Crypto पोर्टफोलियो</div>
+                    <div class="amount">$ 450.25</div>
                 </div>
             </div>
-            <div class="flex justify-between text-[11px] bg-black/20 p-2 rounded-lg">
-                <span>UPI ID: user@iswallet</span>
-                <span class="text-blue-200 cursor-pointer" onclick="navigator.clipboard.writeText('0x71C...89A'); alert('Wallet Address कॉपी हो गया!')">0x71C...89A <i class="far fa-copy"></i></span>
+            <div class="id-bar">
+                <span>UPI: user@iswallet</span>
+                <span style="color: #93c5fd; cursor: pointer;" onclick="alert('Wallet Address कॉपी हो गया!')">0x71C...89A 📋</span>
             </div>
         </div>
-    </div>
 
-    <!-- Quick Actions (Paytm + Trust Wallet) -->
-    <div class="px-4 mb-6">
-        <h3 class="text-xs text-slate-400 uppercase font-semibold mb-3">त्वरित सेवाएं (Quick Actions)</h3>
-        <div class="grid grid-cols-4 gap-3 text-center">
-            <button onclick="openAction('Scan & Pay (UPI)')" class="bg-slate-800 p-3 rounded-xl hover:bg-slate-700">
-                <i class="fas fa-expand text-blue-400 text-xl mb-1"></i>
-                <p class="text-[11px]">Scan & Pay</p>
-            </button>
-            <button onclick="openAction('Crypto Send / Receive')" class="bg-slate-800 p-3 rounded-xl hover:bg-slate-700">
-                <i class="fas fa-paper-plane text-emerald-400 text-xl mb-1"></i>
-                <p class="text-[11px]">Send Crypto</p>
-            </button>
-            <button onclick="openAction('INR से Crypto खरीदें')" class="bg-slate-800 p-3 rounded-xl hover:bg-slate-700">
-                <i class="fas fa-exchange-alt text-purple-400 text-xl mb-1"></i>
-                <p class="text-[11px]">Buy / Swap</p>
-            </button>
-            <button onclick="openAction('मोबाइल रिचार्ज और बिल')" class="bg-slate-800 p-3 rounded-xl hover:bg-slate-700">
-                <i class="fas fa-mobile-alt text-amber-400 text-xl mb-1"></i>
-                <p class="text-[11px]">Recharge</p>
-            </button>
-        </div>
-    </div>
-
-    <!-- Tabs: Crypto Assets & Recent UPI History -->
-    <div class="px-4">
-        <div class="flex space-x-4 border-b border-slate-700 mb-3 text-sm">
-            <button id="tab-crypto" onclick="switchTab('crypto')" class="pb-2 border-b-2 border-blue-500 font-semibold text-blue-400">Crypto टोकन</button>
-            <button id="tab-upi" onclick="switchTab('upi')" class="pb-2 text-slate-400">UPI पासबुक</button>
+        <div class="section-title">त्वरित सेवाएं (Quick Actions)</div>
+        <div class="actions-grid">
+            <button class="action-btn" onclick="openAction('Scan & Pay (UPI)')"><span>📷</span><p>Scan & Pay</p></button>
+            <button class="action-btn" onclick="openAction('Send Crypto')"><span>🚀</span><p>Send Crypto</p></button>
+            <button class="action-btn" onclick="openAction('Buy / Swap Crypto')"><span>🔄</span><p>Buy / Swap</p></button>
+            <button class="action-btn" onclick="openAction('Recharge & Bills')"><span>📱</span><p>Recharge</p></button>
         </div>
 
-        <!-- Crypto List -->
-        <div id="crypto-list" class="space-y-3">
-            <div class="flex justify-between items-center bg-slate-800 p-3 rounded-xl">
-                <div class="flex items-center space-x-3">
-                    <div class="w-9 h-9 bg-amber-500/20 text-amber-400 rounded-full flex items-center justify-center font-bold">₿</div>
+        <div class="tabs">
+            <button id="tab-crypto" class="tab active" onclick="switchTab('crypto')">Crypto टोकन</button>
+            <button id="tab-upi" class="tab" onclick="switchTab('upi')">UPI पासबुक</button>
+        </div>
+
+        <div id="crypto-list">
+            <div class="list-item">
+                <div class="coin-info">
+                    <div class="coin-icon btc">₿</div>
                     <div>
-                        <p class="font-semibold text-sm">Bitcoin (BTC)</p>
-                        <p class="text-[11px] text-slate-400">$64,200 <span class="text-green-400">+2.4%</span></p>
+                        <div style="font-weight: 600; font-size: 14px;">Bitcoin (BTC)</div>
+                        <div class="sub-text">$64,200 <span style="color: #4ade80;">+2.4%</span></div>
                     </div>
                 </div>
-                <div class="text-right">
-                    <p class="font-semibold text-sm">0.0045 BTC</p>
-                    <p class="text-[11px] text-slate-400">$288.90</p>
+                <div style="text-align: right;">
+                    <div style="font-weight: 600; font-size: 14px;">0.0045 BTC</div>
+                    <div class="sub-text">$288.90</div>
                 </div>
             </div>
 
-            <div class="flex justify-between items-center bg-slate-800 p-3 rounded-xl">
-                <div class="flex items-center space-x-3">
-                    <div class="w-9 h-9 bg-emerald-500/20 text-emerald-400 rounded-full flex items-center justify-center font-bold">₮</div>
+            <div class="list-item">
+                <div class="coin-info">
+                    <div class="coin-icon usdt">₮</div>
                     <div>
-                        <p class="font-semibold text-sm">Tether (USDT)</p>
-                        <p class="text-[11px] text-slate-400">$1.00 <span class="text-slate-400">0.0%</span></p>
+                        <div style="font-weight: 600; font-size: 14px;">Tether (USDT)</div>
+                        <div class="sub-text">$1.00 <span>0.0%</span></div>
                     </div>
                 </div>
-                <div class="text-right">
-                    <p class="font-semibold text-sm">161.35 USDT</p>
-                    <p class="text-[11px] text-slate-400">$161.35</p>
+                <div style="text-align: right;">
+                    <div style="font-weight: 600; font-size: 14px;">161.35 USDT</div>
+                    <div class="sub-text">$161.35</div>
                 </div>
             </div>
         </div>
 
-        <!-- UPI History List (Hidden by default) -->
-        <div id="upi-list" class="space-y-3 hidden">
-            <div class="flex justify-between items-center bg-slate-800 p-3 rounded-xl">
+        <div id="upi-list" class="hidden">
+            <div class="list-item">
                 <div>
-                    <p class="font-semibold text-sm">Paid to Merchant QR</p>
-                    <p class="text-[11px] text-slate-400">आज, 04:30 PM • UPI Ref: 432198</p>
+                    <div style="font-weight: 600; font-size: 14px;">Paid to Merchant QR</div>
+                    <div class="sub-text">आज, 04:30 PM • Ref: 432198</div>
                 </div>
-                <p class="font-semibold text-sm text-red-400">- ₹250.00</p>
+                <div style="font-weight: 600; color: #f87171;">- ₹250.00</div>
             </div>
-            <div class="flex justify-between items-center bg-slate-800 p-3 rounded-xl">
+            <div class="list-item">
                 <div>
-                    <p class="font-semibold text-sm">Added via Bank</p>
-                    <p class="text-[11px] text-slate-400">कल, 11:15 AM • UPI Ref: 998123</p>
+                    <div style="font-weight: 600; font-size: 14px;">Added via Bank</div>
+                    <div class="sub-text">कल, 11:15 AM • Ref: 998123</div>
                 </div>
-                <p class="font-semibold text-sm text-green-400">+ ₹5,000.00</p>
+                <div style="font-weight: 600; color: #4ade80;">+ ₹5,000.00</div>
             </div>
         </div>
     </div>
 
-    <!-- Bottom Navigation -->
-    <nav class="fixed bottom-0 left-0 right-0 bg-slate-800 border-t border-slate-700 flex justify-around py-2 text-[11px] text-slate-400">
-        <button class="text-blue-400 flex flex-col items-center"><i class="fas fa-wallet text-base mb-1"></i>वॉलेट</button>
-        <button onclick="openAction('DApp Browser (Web3)')" class="flex flex-col items-center"><i class="fas fa-compass text-base mb-1"></i>Browser</button>
-        <button onclick="openAction('12-Word Seed Phrase Backup')" class="flex flex-col items-center"><i class="fas fa-shield-alt text-base mb-1"></i>सुरक्षा</button>
+    <nav>
+        <button class="active">👛<br>वॉलेट</button>
+        <button onclick="openAction('Web3 Browser')">🌐<br>Browser</button>
+        <button onclick="openAction('12-Word Security')">🛡️<br>सुरक्षा</button>
     </nav>
 
     <script>
         function switchTab(tab) {
-            if (tab === 'crypto') {
-                document.getElementById('crypto-list').classList.remove('hidden');
-                document.getElementById('upi-list').classList.add('hidden');
-                document.getElementById('tab-crypto').className = 'pb-2 border-b-2 border-blue-500 font-semibold text-blue-400';
-                document.getElementById('tab-upi').className = 'pb-2 text-slate-400';
-            } else {
-                document.getElementById('crypto-list').classList.add('hidden');
-                document.getElementById('upi-list').classList.remove('hidden');
-                document.getElementById('tab-upi').className = 'pb-2 border-b-2 border-blue-500 font-semibold text-blue-400';
-                document.getElementById('tab-crypto').className = 'pb-2 text-slate-400';
-            }
+            document.getElementById('crypto-list').classList.toggle('hidden', tab !== 'crypto');
+            document.getElementById('upi-list').classList.toggle('hidden', tab !== 'upi');
+            document.getElementById('tab-crypto').className = tab === 'crypto' ? 'tab active' : 'tab';
+            document.getElementById('tab-upi').className = tab === 'upi' ? 'tab active' : 'tab';
         }
         function openAction(name) {
-            alert(name + ' फीचर के लिए बैकएंड API (Razorpay / Web3Auth) जोड़ने की आवश्यकता होगी।');
+            alert(name + ' फीचर के लिए बैकएंड API जोड़ने की आवश्यकता होगी।');
         }
     </script>
 </body>
